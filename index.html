@@ -65,7 +65,14 @@ dt{color:var(--sub)}dd{margin:0;white-space:pre-line}
 .article{margin:0;font-size:15px;line-height:1.85;padding:14px 16px;background:var(--tint);border-radius:8px}
 .out{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:8px 16px;border-radius:8px;background:var(--gd);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:4px 10px;border-radius:6px;opacity:0;z-index:9}
-footer{color:var(--sub);font-size:13px;margin-top:28px}
+footer{color:var(--sub);font-size:13px;margin-top:20px}
+.dl{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center}
+.dl h2{font-size:20px;margin:0}.dl p{margin:4px 0 0;color:var(--sub);font-size:14px;max-width:44em}
+.dl-links{display:flex;flex-wrap:wrap;gap:10px}
+.dl-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:#fff}
+.dl-links a small{font-weight:400;color:var(--sub);font-size:13px}
+.dl-links a:hover{background:var(--tint)}.dl-links a:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+@media (max-width:640px){.dl{grid-template-columns:1fr}}
 @page{size:A4 landscape;margin:10mm}
 @media print{
  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -78,7 +85,7 @@ footer{color:var(--sub);font-size:13px;margin-top:28px}
  .panel{position:static;padding:10px 12px;font-size:8.5pt;border-radius:8px}
  .panel h2{font-size:16pt}.panel h3{margin:10px 0 4px;font-size:10pt}
  dl{font-size:8.5pt;gap:1px 10px;line-height:1.5}.article{font-size:8.5pt;line-height:1.55;padding:6px 8px}.note{font-size:8.5pt;padding:4px 8px;margin-top:6px}.meta{font-size:8.5pt}.badge{font-size:8pt;margin:4px 0 0}
- .out,.docs,.docs-h{display:none}.bars{font-size:8pt;gap:1px;margin-top:4px}.bar i{height:6px}
+ .out,.docs,.docs-h,.dl{display:none}.bars{font-size:8pt;gap:1px;margin-top:4px}.bar i{height:6px}
  footer{margin-top:4px;font-size:7.5pt}.panel h3{margin:6px 0 2px}.article{line-height:1.45}
 }
 </style>
@@ -112,6 +119,12 @@ footer{color:var(--sub);font-size:13px;margin-top:28px}
 <p class="meta" style="margin-top:10px">地図の上で押すか、地図の下の一覧から選べます。緑の自治体には、現場で働く人の賃金の下限（労働報酬下限額）を定めた公契約条例があります。</p>
 </aside>
 </main>
+<section class="dl" aria-labelledby="dl-h">
+<div><h2 id="dl-h">データのダウンロード</h2>
+<p>この地図の一覧データ（区分・制定日・対象となる契約・労働報酬下限額・目的条文など）を、表計算ソフトで使える形で公開しています。Excel版には各列の説明があります。</p>
+<p>出典の書き方（例）：東京地評「東京都内の公契約条例マップ」（2026年12月時点）</p></div>
+<div class="dl-links"><a href="data/koukeiyaku-tokyo-2026-12.xlsx" download>Excel <small>.xlsx・19KB</small></a><a href="data/koukeiyaku-tokyo-2026-12.csv" download>CSV <small>UTF-8・27KB</small></a></div>
+</section>
 <footer>東京地評作成。各自治体の条例・公表資料をもとに作成（2026年12月時点）。最新の内容は各自治体のページで確認できます。</footer>
 </div>
 <div class="tip" id="tip" aria-hidden="true"></div>
