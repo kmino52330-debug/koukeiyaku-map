@@ -18,9 +18,18 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 "BIZ UDPGothic",sys
 .pick{position:relative}
 .pick select{appearance:none;font:inherit;font-size:19px;min-height:46px;padding:6px 48px 6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer;min-width:200px}
 .pick::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.pick select:focus-visible,.alt:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
-.alt{margin-left:auto;color:var(--gd);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.alt:hover{text-decoration:underline}
+.pick select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.alt{margin-left:auto}
+.views{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;flex:none}
+.views a{min-height:42px;padding:6px 18px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:#fff}
+.views a+a{border-left:1px solid var(--edge)}
+.views a[aria-current=page]{background:var(--gd);color:#fff}
+.views a:not([aria-current]):hover{background:#EAF3EC}
+.views a:focus-visible{outline:3px solid var(--gd);outline-offset:-3px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;color:var(--sub);font-size:14px}
+.foot>span{flex:1 1 28em;max-width:64em}.foot b{margin-left:auto;white-space:nowrap}
+.foot b{color:var(--ink);font-size:16px}.foot b span{font-weight:400;color:var(--sub);font-size:14px}
+.foot{margin-top:22px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 @media (max-width:1240px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){.grid{grid-template-columns:1fr}.alt{margin-left:0}.card{min-height:0}}
@@ -71,9 +80,6 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 "BIZ UDPGothic",sys
 .map .labels{display:none}
 .mkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:12px}
 .mkey i{display:inline-block;width:14px;height:11px;border-radius:2px;border:1px solid var(--edge);vertical-align:-1px;margin-right:5px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:22px;color:var(--sub);font-size:14px}
-.foot b{color:var(--ink);font-size:16px}
-.foot a{color:var(--gd)}
 </style>
 </head>
 <body>
@@ -82,7 +88,7 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 "BIZ UDPGothic",sys
 <h1>公契約条例</h1>
 <div class="crumb"><span>東京都内</span><span>2026年12月</span></div>
 <label class="pick"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">自治体を選ぶ</span><select id="pick"></select></label>
-<a class="alt" href="./">地図で見る</a>
+<nav class="views alt" aria-label="表示の切り替え"><a href="./" id="to-other">地図</a><a href="dashboard.html" aria-current="page">ダッシュボード</a></nav>
 </header>
 <main class="grid">
 <section class="card hero" aria-live="polite">
@@ -129,8 +135,8 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 "BIZ UDPGothic",sys
 </section>
 </main>
 <footer class="foot">
-<span>※中央値・ランキングは、賃金条項型の条例があり額が公表されている自治体で計算しています。最新の内容は各自治体のページで確認できます。<a href="./">地図で見る</a></span>
-<b>東京地評作成<span style="font-weight:400;color:var(--sub);font-size:14px">（2026年12月時点）</span></b>
+<span>※各自治体の条例・公表資料をもとに作成しています。中央値・ランキングは、賃金条項型の条例があり額が公表されている自治体で計算しています。最新の内容は各自治体のページで確認できます。</span>
+<b>東京地評作成<span>（2026年12月時点）</span></b>
 </footer>
 </div>
 <script>
@@ -171,6 +177,7 @@ function lineChart(box,sel,grp){
 function render(){
  const d=D[cur],c=cat(d);
  document.getElementById('pick').value=cur;
+ document.getElementById('to-other').href='./?n='+encodeURIComponent(cur);
  document.getElementById('h-name').textContent=cur;
  document.getElementById('h-tag').textContent=d['区分']||'未制定';
  document.getElementById('h-date').textContent=d['条例制定日']||'—';
