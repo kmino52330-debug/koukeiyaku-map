@@ -35,7 +35,8 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;
 #map .wage path{fill:var(--g)}#map .rinen path{fill:var(--rinen)}#map .none path{fill:var(--none)}#map .kento path{fill:url(#hatch)}
 #map .m{cursor:pointer;outline:none}
 #map .m:hover path,#map .m:focus-visible path{filter:brightness(.86)}
-#map .m.sel path{stroke:var(--ink);stroke-width:2}
+#map .m.sel path{fill:#F2B400;stroke:var(--ink);stroke-width:1.4}
+#map text.sel{fill:var(--ink);stroke:#F2B400;font-weight:700}
 #map .m.dim{opacity:.3}
 #map text{font-size:8.6px;text-anchor:middle;pointer-events:none;fill:var(--ink);paint-order:stroke;stroke:var(--none);stroke-width:2.4px;stroke-linejoin:round}
 #map text.wage{fill:#fff;stroke:var(--g);font-weight:700}#map text.rinen{stroke:var(--rinen);font-weight:700}#map text.kento{stroke:#fff;font-weight:700}
@@ -203,6 +204,7 @@ function select(n,quiet){cur=n;
  try{history.replaceState(null,'','?n='+encodeURIComponent(n))}catch(e){}
  for(const g of map.querySelectorAll('.m'))g.classList.toggle('sel',g.dataset.n===n);
  for(const b of list.querySelectorAll('.ward'))b.classList.toggle('sel',b.dataset.n===n);
+ for(const t of map.querySelectorAll('text'))t.classList.toggle('sel',t.dataset.n===n);
  if(cat(n)==='none')list.querySelector('details').open=true;
  panel.innerHTML=detail(n);
  for(const a of panel.querySelectorAll('.docs a'))fetch(a.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{const p=a.parentNode;a.remove();if(!p.querySelector('a')){p.previousElementSibling?.remove();p.remove()}});
