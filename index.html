@@ -112,7 +112,7 @@ footer{color:var(--sub);font-size:13px;margin-top:28px}
 <p class="meta" style="margin-top:10px">地図の上で押すか、地図の下の一覧から選べます。緑の自治体には、現場で働く人の賃金の下限（労働報酬下限額）を定めた公契約条例があります。</p>
 </aside>
 </main>
-<footer>東京地評作成。各自治体の条例・公表資料をもとに作成（2026年12月時点）。最新の内容は各自治体のページで確認できます。地図素材：パワーポイントデザイン</footer>
+<footer>東京地評作成。各自治体の条例・公表資料をもとに作成（2026年12月時点）。最新の内容は各自治体のページで確認できます。</footer>
 </div>
 <div class="tip" id="tip" aria-hidden="true"></div>
 <script>
@@ -139,6 +139,7 @@ function detail(n){
  const meta=[d['条例制定日']&&`条例制定日：${esc(d['条例制定日'])}`,d['人口']&&`人口：${yen(d['人口']).replace('円','人')}`].filter(Boolean).join('　');
  if(meta)h+=`<p class="meta">${meta}</p>`;
  if(d['備考'])h+=`<div class="note">${esc(d['備考'])}</div>`;
+ if(d['目的条文'])h+=`<h3>目的（第1条）</h3><p class="article">${esc(d['目的条文'])}</p>`;
  const rows=(ks)=>ks.filter(([,k])=>d[k]).map(([l,k])=>`<dt>${l}</dt><dd>${yen(d[k])}</dd>`).join('');
  const t=rows([['工事・製造請負','対象_工事・製造請負'],['委託等','対象_委託等'],['指定管理','対象_指定管理']]);
  if(t)h+=`<h3>対象となる契約</h3><dl>${t}</dl>`;
@@ -148,7 +149,6 @@ function detail(n){
   h+=`<h3>労働報酬下限額</h3>`;if(w)h+=`<dl>${w}</dl>`;
   if(yrs.length){const nums=yrs.map(k=>Number(d[k])||0),max=Math.max(...nums,1);
    h+=`<div class="bars" aria-label="委託の時給（年度別）">`+yrs.map((k,i)=>`<div class="bar"><span>${esc(k.replace('委託時給_R','令和'))}</span><span><i style="width:${Math.round(nums[i]/max*100)}%"></i></span><span>${yen(d[k])}</span></div>`).join('')+`</div><p class="meta" style="margin-top:4px">委託の時給（年度別）${d['委託時給_注記']?`。${esc(d['委託時給_注記'])}`:''}</p>`}}
- if(d['目的条文'])h+=`<h3>目的（第1条）</h3><p class="article">${esc(d['目的条文'])}</p>`;
  if(c==='none'&&!d['備考'])h+=`<p style="margin:12px 0 0">公契約条例はまだ制定されていません。</p>`;
  const docs=(d['資料_労働報酬下限額']||'').split(/\s+/).filter(u=>/^pdf\/[\w.-]+\.pdf$/i.test(u));
  if(docs.length)h+=`<h3 class="docs-h">資料</h3><p class="docs">`+docs.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">労働報酬下限額${docs.length>1?`（${i+1}）`:''}（PDF）</a>`).join('')+`</p>`;
