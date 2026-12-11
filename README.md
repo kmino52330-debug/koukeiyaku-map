@@ -25,4 +25,19 @@ PDFが見つからないときは、ページにリンクは表示されませ�
 - PDF資料の場所を、`https://lap-chihyo.github.io/koukeiyaku-map/pdf/...` の完全なURLにしています。
 - Excel版には、区分と各列の説明を載せた「説明」シートがあります。
 
-`data.csv` を更新したときは、このファイルも作り直してください。ファイル名の年月（`2026-12`）を変える場合は、`index.html` の中のリンクも合わせて変えます。
+`data.csv` を更新したときは、このファイルも作り直してください。作り直すには、Python と openpyxl が入ったパソコンでこのフォルダを開き、次を実行します（難しければ Claude に頼んでください）。
+
+```
+python3 tools/make_download.py .
+```
+
+ファイル名の年月（`2026-12`）を変える場合は、`tools/make_download.py` の `NAME` と、`index.html` の中のリンクも合わせて変えます。
+
+## 公開URLを変えるとき
+
+独自ドメイン（例：`map.chihyo.jp`）に移すときは、次の3か所の `https://lap-chihyo.github.io/koukeiyaku-map/` を新しいURLに書き換えます。
+
+- `index.html` と `dashboard.html` の `og:url`・`og:image`（SNSで共有したときの表示）
+- `tools/make_download.py` の `BASE`（ダウンロード用データのPDFのURL）。書き換えたら上のコマンドで作り直す
+
+`og.png` はSNSやLINEで共有したときに表示される画像です。
